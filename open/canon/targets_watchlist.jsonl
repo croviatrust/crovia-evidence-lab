@@ -2740,3 +2740,10 @@
 {"source": "hf", "ref": "datasets/list", "project_hint": "hf:dataset:ortexvortex/Qwen4Max-Hy4Flash-Distill", "note": "public dataset"}
 {"source": "hf", "ref": "datasets/list", "project_hint": "hf:dataset:showlab/RUIBench-Rollouts", "note": "public dataset"}
 {"source": "hf", "ref": "datasets/list", "project_hint": "hf:dataset:Ahmed-Alethary/arabic-sign-language-sigml", "note": "public dataset"}
+{"source": "hf", "ref": "datasets/list", "project_hint": "hf:dataset:Lego-X/UXInteract", "note": "public dataset"}
+{"source": "hf", "ref": "datasets/list", "project_hint": "hf:dataset:syncster-data/historical-market-data", "note": "public dataset"}
+{"source": "hf", "ref": "datasets/list", "project_hint": "hf:dataset:JaimeMaLangue/JML-Hackathon-fon-asr-data", "note": "public dataset"}
+{"source": "hf", "ref": "datasets/list", "project_hint": "hf:dataset:Jackrong/Qwen3.8-Flash-Next-Distill", "note": "public dataset"}
+{"source": "hf", "ref": "datasets/list", "project_hint": "hf:dataset:longvideobench/LongVideoBench", "note": "public dataset"}
+{"source": "hf", "ref": "datasets/list", "project_hint": "hf:dataset:HenryYHW/DriveDNA", "note": "public dataset"}
+{"source": "hf", "ref": "datasets/list", "project_hint": "hf:dataset:jcudit/kimi-k3-general-chat-traces", "note": "public dataset"}
