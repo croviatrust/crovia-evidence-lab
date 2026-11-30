@@ -1,7 +1,7 @@
 {
   "schema": "crovia.open.disclosure_index.v1",
-  "generated_at": "2026-11-23T10:32:34.080297Z",
-  "week_id": "2026-W48",
+  "generated_at": "2026-11-30T06:00:02.007584Z",
+  "week_id": "2026-W49",
   "note": "This is observational data only. No inference, judgment, or accusation.",
   "coverage": {
     "targets_monitored": 8970,
@@ -604,5 +604,5 @@
       "license_present": 66
     }
   ],
-  "index_fingerprint": "082ae9d539b3ca608c3c5b9b07d9040e29802a351466d08f34e9dd497e44591f"
+  "index_fingerprint": "6410e7b14f57dc98c2fd3066f5058c2390d73afb6ead7b317b12f23057daabdc"
 }
