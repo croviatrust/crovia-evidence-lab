@@ -1,42 +1,42 @@
 {
   "schema": "crovia.open.disclosure_index.v1",
-  "generated_at": "2026-11-30T06:00:02.007584Z",
+  "generated_at": "2026-11-30T07:00:18.129724Z",
   "week_id": "2026-W49",
   "note": "This is observational data only. No inference, judgment, or accusation.",
   "coverage": {
-    "targets_monitored": 8970,
-    "models": 8070,
-    "datasets": 900,
+    "targets_monitored": 2000,
+    "models": 1500,
+    "datasets": 500,
     "period_days": 30
   },
   "disclosure_observations": {
     "training_section": {
-      "present": 1592,
-      "absent": 7378,
-      "present_pct": 17.7
+      "present": 223,
+      "absent": 1777,
+      "present_pct": 11.2
     },
     "declared_datasets": {
-      "with_declaration": 1941,
-      "without_declaration": 7029,
-      "with_declaration_pct": 21.6
+      "with_declaration": 239,
+      "without_declaration": 1761,
+      "with_declaration_pct": 11.9
     },
     "license": {
-      "declared": 6475,
-      "not_declared": 2495,
-      "declared_pct": 72.2
+      "declared": 1698,
+      "not_declared": 302,
+      "declared_pct": 84.9
     },
     "readme_access": {
-      "ok": 7411,
-      "not_found": 799,
-      "forbidden": 760,
-      "ok_pct": 82.6
+      "ok": 1817,
+      "not_found": 103,
+      "forbidden": 80,
+      "ok_pct": 90.8
     }
   },
   "drift_observations": {
-    "events_30d": 499,
-    "events_7d": 101,
-    "targets_with_change_30d": 378,
-    "avg_changes_per_changed_target": 1.32
+    "events_30d": 431,
+    "events_7d": 112,
+    "targets_with_change_30d": 336,
+    "avg_changes_per_changed_target": 1.28
   },
   "top_movers_30d": [
     {
@@ -52,14 +52,6 @@
       "change_count": 5
     },
     {
-      "target_id": "ifmylove2011/girlslike-zimage",
-      "change_count": 5
-    },
-    {
-      "target_id": "nphSi/Z-Image-Lora",
-      "change_count": 5
-    },
-    {
       "target_id": "FINAL-Bench/POCKET-35B-GGUF",
       "change_count": 4
     },
@@ -68,267 +60,275 @@
       "change_count": 4
     },
     {
-      "target_id": "DBDin/suupp",
+      "target_id": "ifmylove2011/girlslike-zimage",
+      "change_count": 4
+    },
+    {
+      "target_id": "nphSi/Z-Image-Lora",
+      "change_count": 4
+    },
+    {
+      "target_id": "3dcodeverse/3dcodeverse-2m",
+      "change_count": 4
+    },
+    {
+      "target_id": "HRDexDB/HRDexDB",
       "change_count": 3
     },
     {
-      "target_id": "actiquest-dev/tarakanov-notes",
-      "change_count": 3
-    },
-    {
-      "target_id": "agentionai/Qwen3.8-27B-AP-GGUF",
+      "target_id": "farbodtavakkoli/OTel-2.0-Decision-26B-A4B-4bit",
       "change_count": 3
     }
   ],
   "recent_changes_7d": [
     {
-      "target_id": "ukisai/Swift-1.5-Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+      "target_id": "ornith-ai/Ornith-1.5-9B-NVFP4",
       "tipo_target": "model",
-      "observed_at": "2026-11-23T10:19:59.158669Z",
-      "prev_ddf_hash": "8bdfe1077cda07c59d70b072ccd01d77632d0563c43bdb280abb540c4edf6716",
-      "new_ddf_hash": "df1e2db1c9e1bb56ed89f7dbc7dd3322d854a8f73e7f8462c2a2ec40f232e7a4"
+      "observed_at": "2026-11-30T06:52:18.893131Z",
+      "prev_ddf_hash": "cac0ed3a5fdc18b369e100c8a0be05a102add54a3da62e12c090aa98ccbf35ca",
+      "new_ddf_hash": "c122362593f64bcdd4f49146d2412d811cd33b1842718976c95c5bedb86097f4"
     },
     {
-      "target_id": "turintech/gemma-4-E4B-it-Artemis-GGUF",
+      "target_id": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
       "tipo_target": "model",
-      "observed_at": "2026-11-23T10:19:21.385850Z",
-      "prev_ddf_hash": "61dbcb9c515fd535e662f23e7073a45472eacb1290b137077479e6bd98f50e60",
-      "new_ddf_hash": "f62de9d9755d447a736356f73eb3e961641242f9c5dc4a8dc90c353553bf1890"
+      "observed_at": "2026-11-30T06:48:25.051051Z",
+      "prev_ddf_hash": "94c04e7b50653e3f61c33157480c2dc827fd15ac82bcb96fc9b7131dfb8b107c",
+      "new_ddf_hash": "e6332e01fa6f5e46bb00fa3956ebd8685cd9741fdd7e8205d44021083101811b"
     },
     {
-      "target_id": "turintech/gemma-4-E2B-it-Artemis-GGUF",
+      "target_id": "lightx2v/Minimax-h3-Turbo",
       "tipo_target": "model",
-      "observed_at": "2026-11-23T10:19:19.572816Z",
-      "prev_ddf_hash": "5abc72f19535bd79df8877d44a3aae1d81fe21b97d3fda10ddf820b7aec9f460",
-      "new_ddf_hash": "b92d2d574a40f07253311913376945ae82e1f87785a5b0929fc789ef6b136498"
+      "observed_at": "2026-11-30T06:44:07.676472Z",
+      "prev_ddf_hash": "aa51baac7915724918cce8b73e878d97cd8c4c22a557a55d93b2d24669d256aa",
+      "new_ddf_hash": "5a3fdf359c7fb2c905229578e11af8b380368db65fb5d36158ebad8b45792ce4"
     },
     {
-      "target_id": "turintech/Qwen3.5-9B-Artemis-GGUF",
+      "target_id": "distil-whisper/distil-large-v3",
       "tipo_target": "model",
-      "observed_at": "2026-11-23T10:19:17.773117Z",
-      "prev_ddf_hash": "8c8f0fa2e32679b60c573a219a4061fe52be1a1224f089a3ca544bb41824a23f",
-      "new_ddf_hash": "54cb445c9412148715d92daf4424baf957662cb0c51cd76883b31711fd8b7a9a"
+      "observed_at": "2026-11-30T06:35:59.746842Z",
+      "prev_ddf_hash": "0ea52a07555f7dcf6c3a079ad6987cfcbdf5f6e1733fe5e11b89bfee1eacf225",
+      "new_ddf_hash": "f33bcd41af0f09652a429ab730da1b9ba31b2a451343d927c21ec9ec2bb81ce3"
     },
     {
-      "target_id": "turintech/Qwen3.5-4B-Artemis-GGUF",
+      "target_id": "biohub/esm2_t6_8M_UR50D",
       "tipo_target": "model",
-      "observed_at": "2026-11-23T10:19:15.951387Z",
-      "prev_ddf_hash": "7f6c2636801a730984b93d68820e5e3f872ea1d93564d8cc9c7c4ad3b719a6bc",
-      "new_ddf_hash": "8405600147a8ef467672d086b77bbeee3e5ad905c60f71726f4c5f996196de1f"
+      "observed_at": "2026-11-30T06:32:59.585316Z",
+      "prev_ddf_hash": "6cd786ef21ad274e327f2e5c548e156de3894ec6a4614625adfec1db7cb53d37",
+      "new_ddf_hash": "90a8a67f06ff412f1d744c602a3b145a313ee14c9558038843d9773fd9d83a02"
     },
     {
-      "target_id": "turintech/Qwen3.5-2B-Artemis-GGUF",
+      "target_id": "biohub/esm2_t33_650M_UR50D",
       "tipo_target": "model",
-      "observed_at": "2026-11-23T10:19:14.172865Z",
-      "prev_ddf_hash": "b9e7ff14df5e2574018e99bbd8d7d55c1d28f4e16eed6d2c50459d14b1209777",
-      "new_ddf_hash": "a9cc276a125f3461ebe09135eae94d2e1aa2dab2f0c7362a7ce5a5da7ec27262"
+      "observed_at": "2026-11-30T06:32:57.791403Z",
+      "prev_ddf_hash": "601900912631b4c39e1b9408bf6908656720fe06c8ead7c1d8ccfaa85775a2f1",
+      "new_ddf_hash": "0337e8fe79e3cc90c8079b89297660781ee9a2a4c44c82932205174cb19ea62f"
     },
     {
-      "target_id": "turintech/Qwen3.5-0.8B-Artemis-GGUF",
+      "target_id": "audio-cpp/audio.cpp-gguf",
       "tipo_target": "model",
-      "observed_at": "2026-11-23T10:19:12.358101Z",
-      "prev_ddf_hash": "4f7627dacf4568b44012899265dea152f30dbd38a7f27d4e02dbf5a89501a406",
-      "new_ddf_hash": "bf99b8a07ca1caebd76c9a0014a7f2621a98ac5022cf106d266911c2b91e1c04"
+      "observed_at": "2026-11-30T06:32:03.947006Z",
+      "prev_ddf_hash": "e4175882fbe9fdedc32c8d175be3cb11d3a41765154aeccbd68a8b3c02b400b1",
+      "new_ddf_hash": "54aa5027a64d04bc446ba3250658572ec2af5e80b3ea2a35d5f0c10d37a386cf"
     },
     {
-      "target_id": "ttindall/Qwen3.8-27B-Defiance-Uncensored-MTP-GGUF",
+      "target_id": "Lightricks/LTX-2.5",
       "tipo_target": "model",
-      "observed_at": "2026-11-23T10:18:43.659030Z",
-      "prev_ddf_hash": "1d2af21924abd720c0ed814f4094c24c7a5957fa76f293026fdde9fa8e7fd00b",
-      "new_ddf_hash": "3cbf327cd2e8ad4ebce732ded1ba42984e3f8dbf8f75edf79e35184e1011f635"
+      "observed_at": "2026-11-30T06:21:19.481549Z",
+      "prev_ddf_hash": "d926667a2b6855082d323c26259711c1bac1eb2e60a6dbb06e43a03274925fc1",
+      "new_ddf_hash": "802d07c150cd1aa98e2266960987b2b6c40ca5625c23fe798fd6788f70b9b5f5"
     },
     {
-      "target_id": "trl-internal-testing/tiny-random-LlamaForCausalLM",
+      "target_id": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
       "tipo_target": "model",
-      "observed_at": "2026-11-23T10:18:25.543655Z",
-      "prev_ddf_hash": "277f673fdf151844b62e9b71cab1c37471c38316d63ce9372f1a8d0ed25fc288",
-      "new_ddf_hash": "b6c80b59730ecf86fbc940421dcc8af376cf8a1dc1ec30ef6dda5a909076e7eb"
+      "observed_at": "2026-11-30T06:18:32.120506Z",
+      "prev_ddf_hash": "2f2be075aefc5ed8bef7d4cc4fecb5cb77c7c2bcee4ab75530c4bc56ed27973d",
+      "new_ddf_hash": "c635413e127d591733738415ebeb4cff266d848258e6a773f20bf088542455d3"
     },
     {
-      "target_id": "qualcomm/Yolo-X",
-      "tipo_target": "model",
-      "observed_at": "2026-11-23T09:48:31.590809Z",
-      "prev_ddf_hash": "0586839eb7b4f978960f3673790c072da56796ca4175bb75c9cccc8442e2d301",
-      "new_ddf_hash": "8954a1322d30cb7544d16c74d3dcbe2720421ea84e27d40e22440eac2f55a556"
+      "target_id": "yx642/MetricScenes",
+      "tipo_target": "dataset",
+      "observed_at": "2026-11-30T06:15:00.345233Z",
+      "prev_ddf_hash": "e45c648bc396eef34465a3175dfe74beb33f53040af63ab5231de2d820cf2070",
+      "new_ddf_hash": "00b9c66437b45d0fd972ec4647c4544dfaf85183f5bdd47fa2f4bd605990ea84"
     },
     {
-      "target_id": "qualcomm/ResNet-Mixed-Convolution",
-      "tipo_target": "model",
-      "observed_at": "2026-11-23T09:48:29.796324Z",
-      "prev_ddf_hash": "c1ce52e5a6c884de2c744f52f60bc42871e083f199ef60b3dd8de352adcbed9d",
-      "new_ddf_hash": "98abf30962feb3176838fcb743bd334b47881a8540aaaf4bac9874e418cae956"
+      "target_id": "yuanm1135/DSERT-RoLL",
+      "tipo_target": "dataset",
+      "observed_at": "2026-11-30T06:14:56.248527Z",
+      "prev_ddf_hash": "58a24a138e92ac4a8d34650b37d289d180e456ad6cd65caa0515f4afafd0cda0",
+      "new_ddf_hash": "7676fa2aabe5497599982b3435a799f9e926868d505c8652e47cba9235788673"
     },
     {
-      "target_id": "qualcomm/ResNet-3D",
-      "tipo_target": "model",
-      "observed_at": "2026-11-23T09:48:27.993136Z",
-      "prev_ddf_hash": "b5a064ee6445d7bf22f5a2e0d3e10303cad2d37b54f527073b50d07fc1698e8a",
-      "new_ddf_hash": "1a9e096fe5a1ddc9132cfc68a93445b68e5ec3af0557d988e0333c8bb5569069"
+      "target_id": "yhx91zdl/music",
+      "tipo_target": "dataset",
+      "observed_at": "2026-11-30T06:14:52.289754Z",
+      "prev_ddf_hash": "8860e302a72f20229d8b8949a9ff242b96e8e14ee8837a7870368fe80a30dd08",
+      "new_ddf_hash": "d34837d6a0871ba5d733bdd6d4717251a638c61234efa01eceb9948f27c2ab07"
     },
     {
-      "target_id": "qualcomm/ResNet-2Plus1D",
-      "tipo_target": "model",
-      "observed_at": "2026-11-23T09:48:26.187393Z",
-      "prev_ddf_hash": "65d9a00e3da27eceb73170e2b35813bc5c12ae7d4ff1d9787b0b7ed7bf3dfb4a",
-      "new_ddf_hash": "fd2d31679110878bf23782e1f8df9fa7976e16958cfdaf8c81a229a6e7e036a4"
+      "target_id": "visionhdstream/data-vision-01",
+      "tipo_target": "dataset",
+      "observed_at": "2026-11-30T06:14:16.276702Z",
+      "prev_ddf_hash": "d01ce7c56ad3e0f33063f271aca5b11f289069e4d4179de6e3a82cb575223522",
+      "new_ddf_hash": "48851b9c22a7fba8d11e92aebabf405552a54f295a1ad4df37822a6cb4e46720"
     },
     {
-      "target_id": "qualcomm/Midas-V2",
-      "tipo_target": "model",
-      "observed_at": "2026-11-23T09:48:24.399215Z",
-      "prev_ddf_hash": "6d42e61843683a4d638131503b37b0317e87c38d7ef9de5958995fb39df3e0ea",
-      "new_ddf_hash": "4fcfe9fc7648e18ccdfb7951119cb33c186f05d295b1690b627a10422942da2b"
+      "target_id": "updatebao/geonamebase_1",
+      "tipo_target": "dataset",
+      "observed_at": "2026-11-30T06:14:09.686766Z",
+      "prev_ddf_hash": "d3bf27f62297bda0b05ec91d210804f7af1c93bc66712ce474d19ff50828c5c9",
+      "new_ddf_hash": "e481ba7bdb0eb7c80c6d4f2e611045b84c6181f75efb8bbf03efee0ea3ce027f"
     },
     {
-      "target_id": "qualcomm/MediaPipe-Face-Detection",
-      "tipo_target": "model",
-      "observed_at": "2026-11-23T09:48:22.591303Z",
-      "prev_ddf_hash": "725ad7f702f0b6401db54a4282aec0dd11f1c54d3207d7661858a9e0abb67ca8",
-      "new_ddf_hash": "53f8dbe83d68d737a3eedc0ef8f398ac97ab970e6901642b288741d2690362a2"
+      "target_id": "stereo-dataset/stereo-dataset",
+      "tipo_target": "dataset",
+      "observed_at": "2026-11-30T06:13:31.524298Z",
+      "prev_ddf_hash": "8251cf57836b434f6ec505d159a751093490cce1fdcf13e9170584ee6af54ebd",
+      "new_ddf_hash": "b1c24f53c01b383479ad798ee28eb0d7e410373b83ff7599d2d3bc35437e412a"
     },
     {
-      "target_id": "qualcomm/Depth-Anything-V2",
-      "tipo_target": "model",
-      "observed_at": "2026-11-23T09:48:20.782029Z",
-      "prev_ddf_hash": "27e8ca43561e9c7e2029fb87189c2fc411b7775d194611253f6255e5bd9d1832",
-      "new_ddf_hash": "5606e62ca8b9dfcec120126d16cd1dbaa17ed8cf2e2ad9f629b9025819ed3d87"
+      "target_id": "sanjay810/mv2-dataset",
+      "tipo_target": "dataset",
+      "observed_at": "2026-11-30T06:13:08.055248Z",
+      "prev_ddf_hash": "a208ddb9191da190597d343259d1b11aa64b576969c9803c8a809d5f54037a57",
+      "new_ddf_hash": "a8e96244efffdc64ad8c7dfa5a669ad61c6efe4478e1b68be1b7212f942b04b9"
     },
     {
-      "target_id": "qualcomm/Depth-Anything",
-      "tipo_target": "model",
-      "observed_at": "2026-11-23T09:48:18.993287Z",
-      "prev_ddf_hash": "f865e394a225c4ee1d4a304ed191daa8d466a9a700fc9a91efe4bd7560d97255",
-      "new_ddf_hash": "3c998976c5cbfc7b90a4df9028d305d0546176a3178ecaad16fe59b862775e66"
+      "target_id": "sagels/new-dataset",
+      "tipo_target": "dataset",
+      "observed_at": "2026-11-30T06:13:06.088751Z",
+      "prev_ddf_hash": "860f3880e9626520a7ecd8bf8ab5e8de1eb100aa03b0bb9421c7021e5f78ded7",
+      "new_ddf_hash": "770bb3fec920965844030d19f2265adf81f443ea8656f62f424f97bfb5ca6d63"
     },
     {
-      "target_id": "qualcomm/DeepLabV3-Plus-MobileNet",
-      "tipo_target": "model",
-      "observed_at": "2026-11-23T09:48:17.212765Z",
-      "prev_ddf_hash": "9b3cd55e517671b6ef8c9c6b64b3bb37db0e562101a1a10e4eea7bd34c867f1f",
-      "new_ddf_hash": "29e52f9b696520f8b69c5899761d1d96fe4829667f0d435800c12f5316320128"
+      "target_id": "project-numina/olympiads",
+      "tipo_target": "dataset",
+      "observed_at": "2026-11-30T06:12:40.940559Z",
+      "prev_ddf_hash": "381da53b378a4c6d19ce68d3a3015ae5965cff672be7e54a8c1c6d0c9f732347",
+      "new_ddf_hash": "2003f049cbf894e8485e01174bab554d097ecc0c6c6301529a2b04bee959d47d"
     },
     {
-      "target_id": "persadian/CropSeek-LLM",
-      "tipo_target": "model",
-      "observed_at": "2026-11-23T09:44:39.389528Z",
-      "prev_ddf_hash": "507f38919ad57df7a401f32c8b1f4764f57e6ff6f674b0db26f2560710735a39",
-      "new_ddf_hash": "880b5186262fa1038d27d398993da54c6147fe2d07bac151b176fa1242e56d68"
+      "target_id": "polydata5/polymarket-updown-5m-ws",
+      "tipo_target": "dataset",
+      "observed_at": "2026-11-30T06:12:33.686756Z",
+      "prev_ddf_hash": "0de02eecb34ed704023cdff14769759a4979066d5ebc85f0f678b4e2710bf7da",
+      "new_ddf_hash": "d9d1a16f07148bacd1a1a4d7705e0d3a5e89a76b5c5fe5ed53a2287791060d5a"
     },
     {
-      "target_id": "peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF-MTP",
-      "tipo_target": "model",
-      "observed_at": "2026-11-23T09:44:17.774278Z",
-      "prev_ddf_hash": "b94c1c2587cd22a19140d4c615d8fab9f77543fd07886f663c83da9ad9996a11",
-      "new_ddf_hash": "02ccd9f5f3bf2feee93ae3f601ab38dbdfff39a9fcf20a21b44d44348e41a010"
+      "target_id": "mvp-lab/LLaVA-OneVision-1.5-Mid-Training-85M",
+      "tipo_target": "dataset",
+      "observed_at": "2026-11-30T06:11:14.483559Z",
+      "prev_ddf_hash": "7f1982d5719063bce012496970b58fc0e624c71b35c43cf5d818d15213c5cedd",
+      "new_ddf_hash": "aee65d39b1a67aa83270c08dc58a97c48ba47faacb11a1d75a8cd6c880f47282"
     }
   ],
   "popularity_observations": {
-    "targets_with_download_data": 7876,
-    "gated_targets": 337,
-    "gated_pct": 3.8,
+    "targets_with_download_data": 2000,
+    "gated_targets": 82,
+    "gated_pct": 4.1,
     "top_by_downloads": [
       {
         "target_id": "sentence-transformers/all-MiniLM-L6-v2",
         "tipo_target": "model",
-        "downloads": 164731740,
+        "downloads": 159903020,
         "training_section_presence": "PRESENT",
         "declared_datasets_count": 21
       },
       {
         "target_id": "argmaxinc/whisperkit-coreml",
         "tipo_target": "model",
-        "downloads": 98106994,
-        "training_section_presence": "ABSENT",
-        "declared_datasets_count": 0
-      },
-      {
-        "target_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
-        "tipo_target": "model",
-        "downloads": 54750400,
-        "training_section_presence": "ABSENT",
-        "declared_datasets_count": 1
-      },
-      {
-        "target_id": "BAAI/bge-small-en-v1.5",
-        "tipo_target": "model",
-        "downloads": 43139469,
+        "downloads": 109093985,
         "training_section_presence": "ABSENT",
         "declared_datasets_count": 0
       },
       {
         "target_id": "autogluon/chronos-2",
         "tipo_target": "model",
-        "downloads": 41548376,
+        "downloads": 68884288,
         "training_section_presence": "PRESENT",
         "declared_datasets_count": 2
       },
       {
-        "target_id": "BAAI/bge-m3",
+        "target_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
         "tipo_target": "model",
-        "downloads": 34103360,
-        "training_section_presence": "PRESENT",
+        "downloads": 52687942,
+        "training_section_presence": "ABSENT",
+        "declared_datasets_count": 1
+      },
+      {
+        "target_id": "BAAI/bge-small-en-v1.5",
+        "tipo_target": "model",
+        "downloads": 42309414,
+        "training_section_presence": "ABSENT",
         "declared_datasets_count": 0
       },
       {
-        "target_id": "openai-community/gpt2",
+        "target_id": "BAAI/bge-m3",
         "tipo_target": "model",
-        "downloads": 33436225,
+        "downloads": 36740169,
         "training_section_presence": "PRESENT",
         "declared_datasets_count": 0
       },
       {
         "target_id": "Comfy-Org/MiniMax-H3",
         "tipo_target": "model",
-        "downloads": 33261155,
+        "downloads": 33647226,
         "training_section_presence": "ABSENT",
         "declared_datasets_count": 0
       },
       {
         "target_id": "google-bert/bert-base-uncased",
         "tipo_target": "model",
-        "downloads": 32844273,
+        "downloads": 32417345,
         "training_section_presence": "PRESENT",
         "declared_datasets_count": 2
       },
       {
+        "target_id": "openai-community/gpt2",
+        "tipo_target": "model",
+        "downloads": 30987877,
+        "training_section_presence": "PRESENT",
+        "declared_datasets_count": 0
+      },
+      {
         "target_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
         "tipo_target": "model",
-        "downloads": 24895506,
+        "downloads": 24486847,
         "training_section_presence": "ABSENT",
         "declared_datasets_count": 0
       },
       {
         "target_id": "microsoft/Florence-2-base",
         "tipo_target": "model",
-        "downloads": 22829852,
+        "downloads": 23592099,
         "training_section_presence": "ABSENT",
         "declared_datasets_count": 0
       },
       {
         "target_id": "sentence-transformers/all-mpnet-base-v2",
         "tipo_target": "model",
-        "downloads": 19060019,
+        "downloads": 17914699,
         "training_section_presence": "PRESENT",
         "declared_datasets_count": 21
       },
       {
-        "target_id": "google-t5/t5-small",
-        "tipo_target": "model",
-        "downloads": 16985695,
-        "training_section_presence": "PRESENT",
-        "declared_datasets_count": 1
-      },
-      {
         "target_id": "openai/clip-vit-base-patch32",
         "tipo_target": "model",
-        "downloads": 16883285,
+        "downloads": 16355480,
         "training_section_presence": "ABSENT",
         "declared_datasets_count": 0
       },
       {
+        "target_id": "google-t5/t5-small",
+        "tipo_target": "model",
+        "downloads": 16143585,
+        "training_section_presence": "PRESENT",
+        "declared_datasets_count": 1
+      },
+      {
         "target_id": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
         "tipo_target": "model",
-        "downloads": 15376671,
+        "downloads": 15579097,
         "training_section_presence": "ABSENT",
         "declared_datasets_count": 1
       }
@@ -337,91 +337,91 @@
       {
         "target_id": "argmaxinc/whisperkit-coreml",
         "tipo_target": "model",
-        "downloads": 98106994,
+        "downloads": 109093985,
         "readme_access": "OK"
       },
       {
         "target_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
         "tipo_target": "model",
-        "downloads": 54750400,
+        "downloads": 52687942,
         "readme_access": "OK"
       },
       {
         "target_id": "BAAI/bge-small-en-v1.5",
         "tipo_target": "model",
-        "downloads": 43139469,
+        "downloads": 42309414,
         "readme_access": "OK"
       },
       {
         "target_id": "Comfy-Org/MiniMax-H3",
         "tipo_target": "model",
-        "downloads": 33261155,
+        "downloads": 33647226,
         "readme_access": "OK"
       },
       {
         "target_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
         "tipo_target": "model",
-        "downloads": 24895506,
+        "downloads": 24486847,
         "readme_access": "OK"
       },
       {
         "target_id": "microsoft/Florence-2-base",
         "tipo_target": "model",
-        "downloads": 22829852,
+        "downloads": 23592099,
         "readme_access": "OK"
       },
       {
         "target_id": "openai/clip-vit-base-patch32",
         "tipo_target": "model",
-        "downloads": 16883285,
+        "downloads": 16355480,
         "readme_access": "OK"
       },
       {
         "target_id": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
         "tipo_target": "model",
-        "downloads": 15376671,
+        "downloads": 15579097,
         "readme_access": "OK"
       },
       {
-        "target_id": "Qwen/Qwen3-0.6B",
+        "target_id": "BAAI/bge-large-en-v1.5",
         "tipo_target": "model",
-        "downloads": 15210762,
+        "downloads": 15300983,
         "readme_access": "OK"
       },
       {
         "target_id": "BAAI/bge-reranker-v2-m3",
         "tipo_target": "model",
-        "downloads": 14684696,
+        "downloads": 14350128,
         "readme_access": "OK"
       },
       {
         "target_id": "hexgrad/Kokoro-82M",
         "tipo_target": "model",
-        "downloads": 13465330,
+        "downloads": 13903209,
         "readme_access": "OK"
       },
       {
         "target_id": "Qwen/Qwen3-14B",
         "tipo_target": "model",
-        "downloads": 13099181,
+        "downloads": 13287432,
+        "readme_access": "OK"
+      },
+      {
+        "target_id": "Qwen/Qwen3-0.6B",
+        "tipo_target": "model",
+        "downloads": 13124009,
         "readme_access": "OK"
       },
       {
         "target_id": "deepseek-ai/DeepSeek-V3.2",
         "tipo_target": "model",
-        "downloads": 10847830,
+        "downloads": 12588083,
         "readme_access": "OK"
       },
       {
-        "target_id": "Comfy-Org/Wan-2.2",
+        "target_id": "Qwen/Qwen3-4B-Instruct-2507",
         "tipo_target": "model",
-        "downloads": 10441225,
-        "readme_access": "OK"
-      },
-      {
-        "target_id": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged",
-        "tipo_target": "model",
-        "downloads": 10441225,
+        "downloads": 12137150,
         "readme_access": "OK"
       }
     ],
@@ -429,180 +429,180 @@
   },
   "by_organization": [
     {
-      "organization": "mradermacher",
-      "targets_monitored": 250,
-      "training_section_present": 0,
-      "declared_datasets_present": 74,
-      "license_present": 210
-    },
-    {
-      "organization": "facebook",
-      "targets_monitored": 185,
-      "training_section_present": 25,
-      "declared_datasets_present": 74,
-      "license_present": 176
-    },
-    {
       "organization": "Qwen",
-      "targets_monitored": 179,
-      "training_section_present": 4,
+      "targets_monitored": 125,
+      "training_section_present": 1,
       "declared_datasets_present": 0,
-      "license_present": 176
-    },
-    {
-      "organization": "google",
-      "targets_monitored": 167,
-      "training_section_present": 61,
-      "declared_datasets_present": 47,
-      "license_present": 158
-    },
-    {
-      "organization": "nvidia",
-      "targets_monitored": 160,
-      "training_section_present": 85,
-      "declared_datasets_present": 58,
-      "license_present": 152
-    },
-    {
-      "organization": "microsoft",
-      "targets_monitored": 142,
-      "training_section_present": 44,
-      "declared_datasets_present": 20,
-      "license_present": 118
-    },
-    {
-      "organization": "allenai",
-      "targets_monitored": 129,
-      "training_section_present": 6,
-      "declared_datasets_present": 76,
-      "license_present": 108
-    },
-    {
-      "organization": "openbmb",
-      "targets_monitored": 118,
-      "training_section_present": 4,
-      "declared_datasets_present": 42,
-      "license_present": 82
-    },
-    {
-      "organization": "tiiuae",
-      "targets_monitored": 112,
-      "training_section_present": 22,
-      "declared_datasets_present": 21,
-      "license_present": 104
-    },
-    {
-      "organization": "Salesforce",
-      "targets_monitored": 110,
-      "training_section_present": 32,
-      "declared_datasets_present": 20,
-      "license_present": 107
-    },
-    {
-      "organization": "EleutherAI",
-      "targets_monitored": 109,
-      "training_section_present": 84,
-      "declared_datasets_present": 100,
-      "license_present": 106
-    },
-    {
-      "organization": "BAAI",
-      "targets_monitored": 109,
-      "training_section_present": 11,
-      "declared_datasets_present": 19,
-      "license_present": 102
+      "license_present": 123
     },
     {
       "organization": "unsloth",
-      "targets_monitored": 109,
-      "training_section_present": 8,
-      "declared_datasets_present": 2,
-      "license_present": 106
+      "targets_monitored": 72,
+      "training_section_present": 3,
+      "declared_datasets_present": 1,
+      "license_present": 72
     },
     {
-      "organization": "apple",
-      "targets_monitored": 106,
-      "training_section_present": 20,
-      "declared_datasets_present": 15,
-      "license_present": 106
+      "organization": "google",
+      "targets_monitored": 53,
+      "training_section_present": 18,
+      "declared_datasets_present": 8,
+      "license_present": 53
     },
     {
-      "organization": "internlm",
-      "targets_monitored": 106,
-      "training_section_present": 1,
-      "declared_datasets_present": 22,
-      "license_present": 102
+      "organization": "nvidia",
+      "targets_monitored": 51,
+      "training_section_present": 22,
+      "declared_datasets_present": 14,
+      "license_present": 51
     },
     {
-      "organization": "bigscience",
-      "targets_monitored": 103,
-      "training_section_present": 15,
-      "declared_datasets_present": 23,
-      "license_present": 40
+      "organization": "facebook",
+      "targets_monitored": 46,
+      "training_section_present": 6,
+      "declared_datasets_present": 17,
+      "license_present": 42
     },
     {
-      "organization": "NousResearch",
-      "targets_monitored": 103,
-      "training_section_present": 23,
-      "declared_datasets_present": 35,
-      "license_present": 84
+      "organization": "Comfy-Org",
+      "targets_monitored": 41,
+      "training_section_present": 0,
+      "declared_datasets_present": 0,
+      "license_present": 41
+    },
+    {
+      "organization": "lmstudio-community",
+      "targets_monitored": 39,
+      "training_section_present": 0,
+      "declared_datasets_present": 0,
+      "license_present": 39
     },
     {
       "organization": "timm",
-      "targets_monitored": 102,
+      "targets_monitored": 33,
       "training_section_present": 0,
-      "declared_datasets_present": 81,
-      "license_present": 102
+      "declared_datasets_present": 23,
+      "license_present": 33
     },
     {
-      "organization": "stabilityai",
-      "targets_monitored": 100,
-      "training_section_present": 21,
-      "declared_datasets_present": 38,
-      "license_present": 93
+      "organization": "ornith-ai",
+      "targets_monitored": 29,
+      "training_section_present": 0,
+      "declared_datasets_present": 0,
+      "license_present": 21
+    },
+    {
+      "organization": "microsoft",
+      "targets_monitored": 28,
+      "training_section_present": 4,
+      "declared_datasets_present": 2,
+      "license_present": 23
+    },
+    {
+      "organization": "sentence-transformers",
+      "targets_monitored": 23,
+      "training_section_present": 9,
+      "declared_datasets_present": 9,
+      "license_present": 19
+    },
+    {
+      "organization": "mradermacher",
+      "targets_monitored": 17,
+      "training_section_present": 0,
+      "declared_datasets_present": 4,
+      "license_present": 16
+    },
+    {
+      "organization": "openai",
+      "targets_monitored": 16,
+      "training_section_present": 8,
+      "declared_datasets_present": 0,
+      "license_present": 11
+    },
+    {
+      "organization": "handy-computer",
+      "targets_monitored": 16,
+      "training_section_present": 4,
+      "declared_datasets_present": 0,
+      "license_present": 16
     },
     {
       "organization": "deepseek-ai",
-      "targets_monitored": 88,
+      "targets_monitored": 14,
       "training_section_present": 0,
       "declared_datasets_present": 0,
-      "license_present": 71
+      "license_present": 13
     },
     {
-      "organization": "Helsinki-NLP",
-      "targets_monitored": 81,
-      "training_section_present": 2,
-      "declared_datasets_present": 0,
-      "license_present": 81
-    },
-    {
-      "organization": "bigcode",
-      "targets_monitored": 72,
-      "training_section_present": 2,
-      "declared_datasets_present": 49,
-      "license_present": 52
-    },
-    {
-      "organization": "meta-llama",
-      "targets_monitored": 70,
+      "organization": "ggml-org",
+      "targets_monitored": 13,
       "training_section_present": 0,
       "declared_datasets_present": 0,
-      "license_present": 70
+      "license_present": 10
+    },
+    {
+      "organization": "allenai",
+      "targets_monitored": 12,
+      "training_section_present": 1,
+      "declared_datasets_present": 1,
+      "license_present": 10
     },
     {
       "organization": "OpenMed",
-      "targets_monitored": 69,
+      "targets_monitored": 12,
       "training_section_present": 0,
       "declared_datasets_present": 0,
-      "license_present": 69
+      "license_present": 12
     },
     {
-      "organization": "mistralai",
-      "targets_monitored": 66,
+      "organization": "bartowski",
+      "targets_monitored": 12,
       "training_section_present": 0,
       "declared_datasets_present": 0,
-      "license_present": 66
+      "license_present": 10
+    },
+    {
+      "organization": "autogluon",
+      "targets_monitored": 11,
+      "training_section_present": 1,
+      "declared_datasets_present": 2,
+      "license_present": 11
+    },
+    {
+      "organization": "laion",
+      "targets_monitored": 11,
+      "training_section_present": 5,
+      "declared_datasets_present": 0,
+      "license_present": 11
+    },
+    {
+      "organization": "ibm-granite",
+      "targets_monitored": 11,
+      "training_section_present": 3,
+      "declared_datasets_present": 1,
+      "license_present": 11
+    },
+    {
+      "organization": "Xenova",
+      "targets_monitored": 10,
+      "training_section_present": 0,
+      "declared_datasets_present": 0,
+      "license_present": 5
+    },
+    {
+      "organization": "trl-internal-testing",
+      "targets_monitored": 10,
+      "training_section_present": 0,
+      "declared_datasets_present": 0,
+      "license_present": 0
+    },
+    {
+      "organization": "BAAI",
+      "targets_monitored": 10,
+      "training_section_present": 1,
+      "declared_datasets_present": 0,
+      "license_present": 10
     }
   ],
-  "index_fingerprint": "6410e7b14f57dc98c2fd3066f5058c2390d73afb6ead7b317b12f23057daabdc"
+  "index_fingerprint": "1537e917529d532a7de994cfd4d52bfe55cb8b10d0a3a0d079ca42783604ef60"
 }
