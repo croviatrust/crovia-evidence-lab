@@ -62,13 +62,28 @@ cp -f "${HF_DATASET}/open/temporal/"*.jsonl open/temporal/ 2>/dev/null || true
 
 # ---- Sync snapshots ----
 mkdir -p snapshots
-# Export latest stats from registry API (try local nginx first, then direct backend)
-curl -sf http://127.0.0.1:8080/api/registry/stats > snapshots/registry_stats.json 2>/dev/null \
-    || curl -sf http://localhost:8000/api/registry/stats > snapshots/registry_stats.json 2>/dev/null || true
-curl -sf http://127.0.0.1:8080/api/registry/merkle > snapshots/merkle_proof.json 2>/dev/null \
-    || curl -sf http://localhost:8000/api/registry/merkle > snapshots/merkle_proof.json 2>/dev/null || true
-curl -sf http://127.0.0.1:8080/api/registry/recent > snapshots/recent_observations.json 2>/dev/null \
-    || curl -sf http://localhost:8000/api/registry/recent > snapshots/recent_observations.json 2>/dev/null || true
+# Stage the three registry responses before replacing any published snapshot.
+snapshot_stage=$(mktemp -d snapshots/.registry-XXXXXX)
+trap 'rm -rf -- "${snapshot_stage}"' EXIT
+fetch_snapshot() {
+    local endpoint=$1 filename=$2 base
+    for base in http://127.0.0.1:8080 http://localhost:8000; do
+        if curl -fsS --max-time 30 "${base}/api/registry/${endpoint}" -o "${snapshot_stage}/${filename}" &&
+            python3 -c 'import json, sys
+with open(sys.argv[1]) as source:
+    value = json.load(source)
+if not isinstance(value, (dict, list)):
+    sys.exit(1)' "${snapshot_stage}/${filename}"; then
+            return 0
+        fi
+    done
+    log "Registry snapshot unavailable: ${endpoint}; skipping publication"
+    return 1
+}
+fetch_snapshot stats registry_stats.json
+fetch_snapshot merkle merkle_proof.json
+fetch_snapshot recent recent_observations.json
+mv -- "${snapshot_stage}"/*.json snapshots/
 
 # Global ranking
 cp -f "${HF_DATASET}/global_ranking.json" snapshots/ 2>/dev/null || true
