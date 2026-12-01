@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crovia Evidence Check</title>
+<style>*{box-sizing:border-box}body{max-width:760px;margin:6vh auto;padding:24px;background:#101b22;color:#eef6fa;font:17px/1.5 system-ui}h1{font-size:clamp(36px,7vw,60px);margin:0}label{display:block;margin:16px 0 4px}input,textarea,button{font:inherit;padding:9px;border-radius:5px}input,textarea{width:100%}button{margin:12px 8px 0 0;cursor:pointer}a{color:#88ded0}li{margin:8px 0;overflow-wrap:anywhere}section{border-top:1px solid #52646c;margin-top:24px}small{color:#bccdd2}</style>
+<h1>Crovia Evidence Check</h1><p>Can a reader use the JSON evidence a project published? Check a public GitHub revision and take its file-by-file receipt.</p>
+<noscript><p>1 dicembre 2026 · Solo 1 file su 4 contiene JSON. Il file di stato è leggibile. Statistiche, prova Merkle e osservazioni recenti sono vuoti.</p></noscript><form id="check"><label for="repo">GitHub owner/repository</label><input id="repo" required value="croviatrust/crovia-evidence-lab"><label for="ref">Branch, tag or commit</label><input id="ref" required value="main"><label for="paths">Evidence files · one path per line</label><textarea rows="4" id="paths"></textarea><button id="run">Check revision</button></form>
+<section aria-live="polite"><h2 id="summary"></h2><a id="revision"></a><ul id="results"></ul><button id="save">Download receipt</button><p><small>Checks readability and populated JSON containers. Schema, signatures and truth of claims require separate verification.</small></p></section>
+<script>
+const example=[{"path":"SYNC_STATUS.json","raw":"{\n  \"last_sync\": \"2026-12-01T17:15:01Z\",\n  \"total_observations\": \"?\",\n  \"unique_targets\": \"?\",\n  \"source\": \"hetzner_observer\",\n  \"sync_method\": \"auto_hourly\"\n}\n"},{"path":"snapshots/registry_stats.json","raw":""},{"path":"snapshots/merkle_proof.json","raw":""},{"path":"snapshots/recent_observations.json","raw":""}];
+const $=id=>document.getElementById(id);
+function classify(raw){
+ if(!raw.trim())return 'empty file';
+ let value;try{value=JSON.parse(raw)}catch{return 'invalid JSON'}
+ if(!value||typeof value!=='object')return 'expected object or array';
+ return Object.keys(value).length?'populated JSON':'empty container';
+}
+let receipt;
+function render(repo,sha,files,caption){
+ receipt={version:1,repository:repo,commit:sha,checks:files};
+ $('summary').textContent=caption+' · '+files.filter(x=>x.result==='populated JSON').length+'/'+files.length+' populated';
+ const base='https://github.com/'+repo;
+ $('revision').href=base+'/commit/'+sha;$('revision').textContent=repo+' @ '+sha.slice(0,12);
+ $('results').replaceChildren();
+ for(const f of files){let li=document.createElement('li'),a=document.createElement('a');a.href=base+'/blob/'+sha+'/'+f.path.split('/').map(encodeURIComponent).join('/');a.textContent=f.path;li.append(a,' — '+f.result);$('results').append(li)}
+ $('save').disabled=false;
+}
+$('paths').value=example.map(x=>x.path).join('\n');
+render('croviatrust/crovia-evidence-lab','fb5bb1a964f5cd2743219131a382b485eeaef006',example.map(x=>({path:x.path,result:classify(x.raw)})),'Recorded example');
+$('check').onsubmit=async e=>{
+ e.preventDefault();const repo=$('repo').value.trim(),ref=$('ref').value.trim(),paths=[...new Set($('paths').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean))];
+ $('save').disabled=true;$('revision').removeAttribute('href');$('revision').textContent='';$('results').replaceChildren();$('run').disabled=true;
+ try{
+ if(!/^[\w.-]+\/[\w.-]+$/.test(repo)||repo.split('/').some(x=>/^\.+$/.test(x))||!paths.length||paths.length>32||paths.some(p=>p.split('/').some(x=>!x||x==='.'||x==='..')))throw Error('Use owner/repository and 1–32 relative paths.');
+ $('summary').textContent='Reading revision…';
+ const res=await fetch('https://api.github.com/repos/'+repo+'/commits/'+encodeURIComponent(ref));if(!res.ok)throw Error('Revision lookup: HTTP '+res.status);
+ const {sha}=await res.json();if(!/^[a-f0-9]{40}$/.test(sha))throw Error('Invalid revision.');
+ const files=await Promise.all(paths.map(async path=>{
+ try{const r=await fetch('https://raw.githubusercontent.com/'+repo+'/'+sha+'/'+path.split('/').map(encodeURIComponent).join('/'));return {path,result:r.ok?classify(await r.text()):'HTTP '+r.status}}catch{return {path,result:'network unavailable'}}
+ }));render(repo,sha,files,'Checked revision');
+ }catch(err){$('summary').textContent=err.message}finally{$('run').disabled=false}
+};
+$('save').onclick=()=>{const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(receipt,null,2)],{type:'application/json'}));a.href=url;a.download='crovia-evidence-'+receipt.commit.slice(0,12)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+</script></html>
