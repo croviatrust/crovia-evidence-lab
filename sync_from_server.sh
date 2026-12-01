@@ -72,8 +72,18 @@ fetch_snapshot() {
             python3 -c 'import json, sys
 with open(sys.argv[1]) as source:
     value = json.load(source)
-if not isinstance(value, (dict, list)):
-    sys.exit(1)' "${snapshot_stage}/${filename}"; then
+endpoint = sys.argv[2]
+valid = isinstance(value, dict)
+if valid and endpoint == "stats":
+    valid = all(type(value.get(k)) is int and value[k] >= 0
+                for k in ("total_observations", "unique_targets"))
+elif valid and endpoint == "merkle":
+    import re
+    valid = re.fullmatch(r"[a-fA-F0-9]{64}", str(value.get("merkle_root", ""))) is not None
+elif endpoint == "recent":
+    rows = value.get("observations") if valid else value
+    valid = isinstance(rows, list)
+sys.exit(0 if valid else 1)' "${snapshot_stage}/${filename}" "${endpoint}"; then
             return 0
         fi
     done
