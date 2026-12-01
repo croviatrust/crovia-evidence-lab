@@ -1,0 +1,22 @@
+{
+  "status": "historical_recovery",
+  "verified_by": "Codex",
+  "last_populated_commit": "47344baf12ea3837ff02d4a32bfd6e5cd263979c",
+  "first_empty_child": "04480a2a6ced2c598e5990647f216d9b66f21ddb",
+  "transition_utc": "2026-11-27T02:15:07Z",
+  "files": [
+    {
+      "path": "snapshots/registry_stats.json",
+      "blob": "fdf627fbb82972e247eb839647d061eaac0ec09b"
+    },
+    {
+      "path": "snapshots/merkle_proof.json",
+      "blob": "f7b0cef50733128a478e78fc249a8e151fbcddb8"
+    },
+    {
+      "path": "snapshots/recent_observations.json",
+      "blob": "dad06ffcd30450e1df25292d7944c40d77d39d8b"
+    }
+  ],
+  "scope": "Verified adjacent Git revisions and parsed all three predecessor JSON files. The stats and Merkle responses both count 650639 observations. Historical bytes only. Current service health and cryptographic validity are separate checks."
+}
