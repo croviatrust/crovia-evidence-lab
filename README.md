@@ -43,6 +43,16 @@ live protocol work moved to [crovia-seal](https://github.com/croviatrust/crovia-
 (the Seal standard) and [countersign](https://github.com/croviatrust/countersign)
 (witnessing and TACET).
 
+## Read archived registry data
+
+If the live API is unavailable, open the [27 November 2026 registry snapshots](https://github.com/croviatrust/crovia-evidence-lab/tree/47344baf12ea3837ff02d4a32bfd6e5cd263979c/snapshots). This historical copy contains registry statistics, a Merkle root and the 20 observations returned by the recent-events endpoint at that revision. See the [recovery receipt](recovery/2026-11-27-registry.json) for the Git blob IDs.
+
+To export the same bytes from a clone that contains the historical commit, choose a new output directory and run:
+
+```sh
+python3 tools/recover_registry.py 47344baf12ea3837ff02d4a32bfd6e5cd263979c registry-2026-11-27
+```
+
 ## Verify what you download
 
 ```bash
