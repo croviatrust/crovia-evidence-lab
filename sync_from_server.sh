@@ -62,13 +62,38 @@ cp -f "${HF_DATASET}/open/temporal/"*.jsonl open/temporal/ 2>/dev/null || true
 
 # ---- Sync snapshots ----
 mkdir -p snapshots
-# Export latest stats from registry API (try local nginx first, then direct backend)
-curl -sf http://127.0.0.1:8080/api/registry/stats > snapshots/registry_stats.json 2>/dev/null \
-    || curl -sf http://localhost:8000/api/registry/stats > snapshots/registry_stats.json 2>/dev/null || true
-curl -sf http://127.0.0.1:8080/api/registry/merkle > snapshots/merkle_proof.json 2>/dev/null \
-    || curl -sf http://localhost:8000/api/registry/merkle > snapshots/merkle_proof.json 2>/dev/null || true
-curl -sf http://127.0.0.1:8080/api/registry/recent > snapshots/recent_observations.json 2>/dev/null \
-    || curl -sf http://localhost:8000/api/registry/recent > snapshots/recent_observations.json 2>/dev/null || true
+# Stage the three registry responses before replacing any published snapshot.
+snapshot_stage=$(mktemp -d snapshots/.registry-XXXXXX)
+trap 'rm -rf -- "${snapshot_stage}"' EXIT
+fetch_snapshot() {
+    local endpoint=$1 filename=$2 base
+    for base in http://127.0.0.1:8080 http://localhost:8000; do
+        if curl -fsS --max-time 30 "${base}/api/registry/${endpoint}" -o "${snapshot_stage}/${filename}" &&
+            python3 -c 'import json, sys
+with open(sys.argv[1]) as source:
+    value = json.load(source)
+endpoint = sys.argv[2]
+valid = isinstance(value, dict)
+if valid and endpoint == "stats":
+    valid = all(type(value.get(k)) is int and value[k] >= 0
+                for k in ("total_observations", "unique_targets"))
+elif valid and endpoint == "merkle":
+    import re
+    valid = re.fullmatch(r"[a-fA-F0-9]{64}", str(value.get("merkle_root", ""))) is not None
+elif endpoint == "recent":
+    rows = value.get("observations") if valid else value
+    valid = isinstance(rows, list)
+sys.exit(0 if valid else 1)' "${snapshot_stage}/${filename}" "${endpoint}"; then
+            return 0
+        fi
+    done
+    log "Registry snapshot unavailable: ${endpoint}; skipping publication"
+    return 1
+}
+fetch_snapshot stats registry_stats.json
+fetch_snapshot merkle merkle_proof.json
+fetch_snapshot recent recent_observations.json
+mv -- "${snapshot_stage}"/*.json snapshots/
 
 # Global ranking
 cp -f "${HF_DATASET}/global_ranking.json" snapshots/ 2>/dev/null || true

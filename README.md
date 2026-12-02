@@ -11,6 +11,12 @@ CRC-1, DSSE, Spider) from which the current registry grew.
 It does not accuse, infer intent or judge compliance. It records what can be
 observed and verified.
 
+## Inspect a published snapshot
+
+On 1 December 2026 at 17:15 UTC the [sync status](https://github.com/croviatrust/crovia-evidence-lab/blob/fb5bb1a964f5cd2743219131a382b485eeaef006/SYNC_STATUS.json) recorded a sync, but the same Git revision contained three zero-byte files. Open the [registry statistics](https://github.com/croviatrust/crovia-evidence-lab/blob/fb5bb1a964f5cd2743219131a382b485eeaef006/snapshots/registry_stats.json), [Merkle proof](https://github.com/croviatrust/crovia-evidence-lab/blob/fb5bb1a964f5cd2743219131a382b485eeaef006/snapshots/merkle_proof.json), or [recent observations](https://github.com/croviatrust/crovia-evidence-lab/blob/fb5bb1a964f5cd2743219131a382b485eeaef006/snapshots/recent_observations.json) to see the published files without running a tool.
+
+To check another public GitHub revision, download [Evidence Check](tools/evidence-check.html) and open it in a browser. It checks whether the selected files contain populated JSON and lets you save a receipt. Schema and signatures require separate checks.
+
 ## What updates, and when
 
 | Path | Cadence | Source |
@@ -42,6 +48,16 @@ These directories are kept for reproducibility of past publications. The
 live protocol work moved to [crovia-seal](https://github.com/croviatrust/crovia-seal)
 (the Seal standard) and [countersign](https://github.com/croviatrust/countersign)
 (witnessing and TACET).
+
+## Read archived registry data
+
+If the live API is unavailable, open the [27 November 2026 registry snapshots](https://github.com/croviatrust/crovia-evidence-lab/tree/47344baf12ea3837ff02d4a32bfd6e5cd263979c/snapshots). This historical copy contains registry statistics, a Merkle root and the 20 observations returned by the recent-events endpoint at that revision. See the [recovery receipt](recovery/2026-11-27-registry.json) for the Git blob IDs.
+
+To export the same bytes from a clone that contains the historical commit, choose a new output directory and run:
+
+```sh
+python3 tools/recover_registry.py 47344baf12ea3837ff02d4a32bfd6e5cd263979c registry-2026-11-27
+```
 
 ## Verify what you download
 

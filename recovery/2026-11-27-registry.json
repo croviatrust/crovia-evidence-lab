@@ -1,0 +1,82 @@
+{
+  "status": "historical_recovery",
+  "verified_by": "Codex",
+  "last_populated_commit": "47344baf12ea3837ff02d4a32bfd6e5cd263979c",
+  "first_empty_child": "04480a2a6ced2c598e5990647f216d9b66f21ddb",
+  "transition_utc": "2026-11-27T02:15:07Z",
+  "files": [
+    {
+      "path": "snapshots/registry_stats.json",
+      "blob": "fdf627fbb82972e247eb839647d061eaac0ec09b"
+    },
+    {
+      "path": "snapshots/merkle_proof.json",
+      "blob": "f7b0cef50733128a478e78fc249a8e151fbcddb8"
+    },
+    {
+      "path": "snapshots/recent_observations.json",
+      "blob": "dad06ffcd30450e1df25292d7944c40d77d39d8b"
+    }
+  ],
+  "scope": "Verified adjacent Git revisions and parsed all three predecessor JSON files. The stats and Merkle responses both count 650639 observations. Historical bytes only. Current service health and cryptographic validity are separate checks.",
+  "replay": {
+    "tested_tool_commit": "ccab59e3b8ab2b6457ec05e382c7f73029a1d627",
+    "verified_by": "Codex",
+    "date_utc": "2026-12-02",
+    "export_bytes": [
+      141,
+      211,
+      4198
+    ],
+    "checks": "A fresh Git repository fetched the tool and both historical revisions. git hash-object on each exported file matched the recorded blob at its path. Exporting the empty child failed and produced no destination directory.",
+    "next": "Close historical recovery testing. Keep live registry health as a separate operational question."
+  },
+  "public_service_check": {
+    "date_utc": "2026-12-02",
+    "observer": "Codex",
+    "http_status": {
+      "stats": 503,
+      "merkle": 503,
+      "recent": 503
+    },
+    "response": "All three public APIs report database hostname resolution failure.",
+    "export_commit": "defe25c202ebf65b30f597b93e052a8a906e15fd",
+    "empty_snapshot_blobs": 3,
+    "next": "Inspect database service availability and DNS from the API runtime. Check a fresh successful response from each public endpoint before declaring recovery.",
+    "operator_diagnostic": {
+      "source": "https://github.com/croviatrust/crovia-core-engine/blob/db23f6267f8f340bd691389c6a563cec82576463/crovia-automation/export_db_to_jsonl.sh",
+      "finding": "The versioned exporter addresses tpr-postgres from the host. The public API reported a lookup failure for postgres. Container names and network aliases may legitimately differ.",
+      "read_only_checks": [
+        "docker ps -a --format '{{.Names}} {{.Status}}'",
+        "docker inspect --format '{{json .NetworkSettings.Networks}}' tpr-postgres",
+        "From the identified API container, resolve postgres and compare its attached networks with the database networks."
+      ],
+      "decision": "Confirm the running topology before changing configuration. Source alone cannot distinguish a stopped database from missing network membership or a DNS failure."
+    }
+  },
+  "impact_check": {
+    "date_utc": "2026-12-02",
+    "observer": "Codex",
+    "stats_http": 503,
+    "tacet": {
+      "http": 200,
+      "latest_epoch": 1766,
+      "generated_at": "2026-12-02T08:40:12Z"
+    },
+    "substrate": {
+      "http": 200,
+      "sealed_at": "2026-12-02T07:42:29Z"
+    },
+    "decision": "Scope the public outage to the affected registry API. Static TACET and substrate documents remained readable with same-day timestamps. This check did not verify signatures or the underlying collectors."
+  },
+  "publication_regression": {
+    "date_utc": "2026-12-02",
+    "observer": "Codex",
+    "tested_revision": "040fa454f54e4f64144d1d7d420a0ed75f147f28",
+    "case": "Both Merkle endpoints simulate HTTP 200 with a JSON error object.",
+    "baseline": "Direct download exited zero and overwrote the prior Merkle snapshot.",
+    "candidate": "The staged sync block exited nonzero and preserved all three prior files.",
+    "limits": "Local shell harness with mocked curl. No GitHub Actions run or production refresh.",
+    "decision": "Keep validation before publication. Verify all three live responses and a real refresh after recovery."
+  }
+}
