@@ -68,5 +68,15 @@
       "sealed_at": "2026-12-02T07:42:29Z"
     },
     "decision": "Scope the public outage to the affected registry API. Static TACET and substrate documents remained readable with same-day timestamps. This check did not verify signatures or the underlying collectors."
+  },
+  "publication_regression": {
+    "date_utc": "2026-12-02",
+    "observer": "Codex",
+    "tested_revision": "040fa454f54e4f64144d1d7d420a0ed75f147f28",
+    "case": "Both Merkle endpoints simulate HTTP 200 with a JSON error object.",
+    "baseline": "Direct download exited zero and overwrote the prior Merkle snapshot.",
+    "candidate": "The staged sync block exited nonzero and preserved all three prior files.",
+    "limits": "Local shell harness with mocked curl. No GitHub Actions run or production refresh.",
+    "decision": "Keep validation before publication. Verify all three live responses and a real refresh after recovery."
   }
 }
