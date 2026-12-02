@@ -11,6 +11,12 @@ CRC-1, DSSE, Spider) from which the current registry grew.
 It does not accuse, infer intent or judge compliance. It records what can be
 observed and verified.
 
+## Inspect a published snapshot
+
+On 1 December 2026 at 17:15 UTC the [sync status](https://github.com/croviatrust/crovia-evidence-lab/blob/fb5bb1a964f5cd2743219131a382b485eeaef006/SYNC_STATUS.json) recorded a sync, but the same Git revision contained three zero-byte files. Open the [registry statistics](https://github.com/croviatrust/crovia-evidence-lab/blob/fb5bb1a964f5cd2743219131a382b485eeaef006/snapshots/registry_stats.json), [Merkle proof](https://github.com/croviatrust/crovia-evidence-lab/blob/fb5bb1a964f5cd2743219131a382b485eeaef006/snapshots/merkle_proof.json), or [recent observations](https://github.com/croviatrust/crovia-evidence-lab/blob/fb5bb1a964f5cd2743219131a382b485eeaef006/snapshots/recent_observations.json) to see the published files without running a tool.
+
+To check another public GitHub revision, download [Evidence Check](tools/evidence-check.html) and open it in a browser. It checks whether the selected files contain populated JSON and lets you save a receipt. Schema and signatures require separate checks.
+
 ## What updates, and when
 
 | Path | Cadence | Source |
