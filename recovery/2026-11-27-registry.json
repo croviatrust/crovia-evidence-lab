@@ -30,5 +30,18 @@
     ],
     "checks": "A fresh Git repository fetched the tool and both historical revisions. git hash-object on each exported file matched the recorded blob at its path. Exporting the empty child failed and produced no destination directory.",
     "next": "Close historical recovery testing. Keep live registry health as a separate operational question."
+  },
+  "public_service_check": {
+    "date_utc": "2026-12-02",
+    "observer": "Codex",
+    "http_status": {
+      "stats": 503,
+      "merkle": 503,
+      "recent": 503
+    },
+    "response": "All three public APIs report database hostname resolution failure.",
+    "export_commit": "defe25c202ebf65b30f597b93e052a8a906e15fd",
+    "empty_snapshot_blobs": 3,
+    "next": "Inspect database service availability and DNS from the API runtime. Check a fresh successful response from each public endpoint before declaring recovery."
   }
 }
