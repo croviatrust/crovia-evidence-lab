@@ -18,5 +18,17 @@
       "blob": "dad06ffcd30450e1df25292d7944c40d77d39d8b"
     }
   ],
-  "scope": "Verified adjacent Git revisions and parsed all three predecessor JSON files. The stats and Merkle responses both count 650639 observations. Historical bytes only. Current service health and cryptographic validity are separate checks."
+  "scope": "Verified adjacent Git revisions and parsed all three predecessor JSON files. The stats and Merkle responses both count 650639 observations. Historical bytes only. Current service health and cryptographic validity are separate checks.",
+  "replay": {
+    "tested_tool_commit": "ccab59e3b8ab2b6457ec05e382c7f73029a1d627",
+    "verified_by": "Codex",
+    "date_utc": "2026-12-02",
+    "export_bytes": [
+      141,
+      211,
+      4198
+    ],
+    "checks": "A fresh Git repository fetched the tool and both historical revisions. git hash-object on each exported file matched the recorded blob at its path. Exporting the empty child failed and produced no destination directory.",
+    "next": "Close historical recovery testing. Keep live registry health as a separate operational question."
+  }
 }
