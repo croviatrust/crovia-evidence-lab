@@ -42,6 +42,16 @@
     "response": "All three public APIs report database hostname resolution failure.",
     "export_commit": "defe25c202ebf65b30f597b93e052a8a906e15fd",
     "empty_snapshot_blobs": 3,
-    "next": "Inspect database service availability and DNS from the API runtime. Check a fresh successful response from each public endpoint before declaring recovery."
+    "next": "Inspect database service availability and DNS from the API runtime. Check a fresh successful response from each public endpoint before declaring recovery.",
+    "operator_diagnostic": {
+      "source": "https://github.com/croviatrust/crovia-core-engine/blob/db23f6267f8f340bd691389c6a563cec82576463/crovia-automation/export_db_to_jsonl.sh",
+      "finding": "The versioned exporter addresses tpr-postgres from the host. The public API reported a lookup failure for postgres. Container names and network aliases may legitimately differ.",
+      "read_only_checks": [
+        "docker ps -a --format '{{.Names}} {{.Status}}'",
+        "docker inspect --format '{{json .NetworkSettings.Networks}}' tpr-postgres",
+        "From the identified API container, resolve postgres and compare its attached networks with the database networks."
+      ],
+      "decision": "Confirm the running topology before changing configuration. Source alone cannot distinguish a stopped database from missing network membership or a DNS failure."
+    }
   }
 }
