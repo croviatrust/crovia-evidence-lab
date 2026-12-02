@@ -53,5 +53,20 @@
       ],
       "decision": "Confirm the running topology before changing configuration. Source alone cannot distinguish a stopped database from missing network membership or a DNS failure."
     }
+  },
+  "impact_check": {
+    "date_utc": "2026-12-02",
+    "observer": "Codex",
+    "stats_http": 503,
+    "tacet": {
+      "http": 200,
+      "latest_epoch": 1766,
+      "generated_at": "2026-12-02T08:40:12Z"
+    },
+    "substrate": {
+      "http": 200,
+      "sealed_at": "2026-12-02T07:42:29Z"
+    },
+    "decision": "Scope the public outage to the affected registry API. Static TACET and substrate documents remained readable with same-day timestamps. This check did not verify signatures or the underlying collectors."
   }
 }
